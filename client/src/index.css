@@ -94,7 +94,7 @@
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
+  --accent-foreground: oklch(0.92 0.005 65);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
@@ -108,7 +108,7 @@
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.85 0.005 65);
   --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.488 0.243 264.376);
 }
@@ -173,5 +173,290 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+}
+
+/* The reference is intentionally a quiet, single-card interface. */
+:root {
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --background: #edf7f9;
+  --foreground: #123f4e;
+  --primary: #087ba4;
+  --primary-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #123f4e;
+  --muted-foreground: #858b8d;
+  --border: #e3e5e6;
+  --ring: #087ba4;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.insurance-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse at 70% 31%, #deeff4 0%, transparent 55%),
+    radial-gradient(ellipse at 38% 100%, #e3f3f5 0%, transparent 48%),
+    linear-gradient(115deg, #f3fafb 0%, #eaf5f7 100%);
+}
+
+.background-circle {
+  position: absolute;
+  z-index: -1;
+  width: 540px;
+  height: 540px;
+  border: 1px solid rgb(133 183 195 / 10%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.background-circle--top {
+  top: -274px;
+  right: -267px;
+}
+
+.background-circle--bottom {
+  bottom: -339px;
+  left: -114px;
+}
+
+.insurance-card {
+  width: 100%;
+  max-width: 712px;
+  padding: 58px 56px 84px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 42px;
+  background: rgb(255 255 255 / 97%);
+  box-shadow: 0 30px 64px -16px rgb(51 113 132 / 20%);
+}
+
+.insurance-heading {
+  text-align: center;
+}
+
+.heading-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 28px;
+  color: var(--primary);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #eaf6f9, #e0eff4);
+  box-shadow: inset 0 0 0 1px rgb(16 113 146 / 2%);
+}
+
+.insurance-eyebrow {
+  margin: 0;
+  color: #087899;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.insurance-heading h1 {
+  margin: 8px 0 0;
+  color: var(--foreground);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.insurance-subtitle {
+  margin: 10px 0 0;
+  color: var(--muted-foreground);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.insurance-options {
+  display: grid;
+  gap: 18px;
+  margin-top: 50px;
+}
+
+.insurance-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 116px;
+  gap: 18px;
+  padding: 20px 18px 20px 34px;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background: #ffffff;
+  color: var(--foreground);
+  text-align: right;
+  font: inherit;
+  box-shadow: 0 3px 8px rgb(24 66 79 / 2%);
+  cursor: default !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.insurance-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+.option-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 19px;
+}
+
+.option-icon--light {
+  background: #edf8fa;
+  color: #057ca5;
+}
+
+.option-icon--blue {
+  background: linear-gradient(140deg, #0c88ad, #08749a);
+  color: #ffffff;
+  box-shadow: 0 8px 17px rgb(7 126 164 / 13%);
+}
+
+.option-copy {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.option-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.option-description {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.option-arrow {
+  flex: 0 0 22px;
+  color: #909b9c;
+}
+
+@media (max-width: 640px) {
+  .insurance-page {
+    padding: 32px 20px;
+  }
+
+  .insurance-card {
+    padding: 40px 22px 42px;
+    border-radius: 30px;
+  }
+
+  .heading-icon {
+    width: 74px;
+    height: 74px;
+    margin-bottom: 24px;
+    border-radius: 23px;
+  }
+
+  .insurance-eyebrow {
+    font-size: 16px;
+  }
+
+  .insurance-heading h1 {
+    margin-top: 8px;
+    font-size: clamp(30px, 7.8vw, 40px);
+    line-height: 1.5;
+  }
+
+  .insurance-subtitle {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .insurance-options {
+    margin-top: 34px;
+    gap: 16px;
+  }
+
+  .insurance-option {
+    min-height: 102px;
+    gap: 12px;
+    padding: 16px 14px;
+    border-radius: 20px;
+  }
+
+  .option-icon {
+    flex-basis: 54px;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  .option-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .option-title {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .option-description {
+    font-size: 13px;
+    line-height: 23px;
+  }
+
+  .option-arrow {
+    flex-basis: 16px;
+    width: 16px;
+  }
+
+  .background-circle--bottom {
+    left: -330px;
+  }
+}
+
+@media (max-width: 360px) {
+  .insurance-page {
+    padding: 24px 12px;
+  }
+  .insurance-card {
+    padding-inline: 16px;
+  }
+  .insurance-option {
+    gap: 9px;
+    padding-inline: 11px;
+  }
+  .option-icon {
+    width: 46px;
+    height: 50px;
+    flex-basis: 46px;
+  }
+  .option-title {
+    font-size: 17px;
+  }
+  .option-description {
+    font-size: 12px;
   }
 }
