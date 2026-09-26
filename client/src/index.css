@@ -306,7 +306,8 @@ body {
   text-align: right;
   font: inherit;
   box-shadow: 0 3px 8px rgb(24 66 79 / 2%);
-  cursor: default !important;
+  cursor: pointer;
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 

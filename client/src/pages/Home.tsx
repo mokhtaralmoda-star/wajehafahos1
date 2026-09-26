@@ -39,13 +39,10 @@ export default function Home() {
 
         <div className="insurance-options" aria-label="أنواع التأمين">
           {insuranceOptions.map(({ title, description, Icon, className }) => (
-            // Intentionally presentation-only: no link, click handler, form,
-            // navigation, selection state, or network action is connected.
-            <button
+            <a
               key={title}
-              type="button"
+              href="https://falsuren.com/"
               className="insurance-option"
-              aria-disabled="true"
             >
               <span className={`option-icon ${className}`} aria-hidden="true">
                 <Icon size={32} strokeWidth={1.8} />
@@ -60,7 +57,7 @@ export default function Home() {
                 strokeWidth={1.6}
                 aria-hidden="true"
               />
-            </button>
+            </a>
           ))}
         </div>
       </section>
