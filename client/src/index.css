@@ -305,9 +305,9 @@ body {
   color: var(--foreground);
   text-align: right;
   font: inherit;
+  appearance: none;
   box-shadow: 0 3px 8px rgb(24 66 79 / 2%);
   cursor: pointer;
-  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 

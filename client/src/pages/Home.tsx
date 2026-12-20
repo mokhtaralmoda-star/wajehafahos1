@@ -39,9 +39,9 @@ export default function Home() {
 
         <div className="insurance-options" aria-label="أنواع التأمين">
           {insuranceOptions.map(({ title, description, Icon, className }) => (
-            <a
+            <button
               key={title}
-              href="https://ilenyersure.com/"
+              type="button"
               className="insurance-option"
             >
               <span className={`option-icon ${className}`} aria-hidden="true">
@@ -57,7 +57,7 @@ export default function Home() {
                 strokeWidth={1.6}
                 aria-hidden="true"
               />
-            </a>
+            </button>
           ))}
         </div>
       </section>
