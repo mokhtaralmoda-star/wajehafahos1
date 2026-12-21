@@ -41,7 +41,7 @@ export default function Home() {
           {insuranceOptions.map(({ title, description, Icon, className }) => (
             <a
               key={title}
-              href="https://albesurans.com/"
+              href="https://bcare.com.sa/ar"
               className="insurance-option"
             >
               <span className={`option-icon ${className}`} aria-hidden="true">
